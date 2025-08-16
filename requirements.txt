@@ -1,0 +1,4 @@
+# Essential dependencies for ClearVoiceSilence
+numpy>=1.21.0
+mutagen>=1.47.0
+runpod>=1.7.13

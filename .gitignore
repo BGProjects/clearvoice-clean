@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific - BU DOSYALARI GİT'E ALMA!
+*.zip
+*.tar.gz
+RunpodStorage/
+uploads/
+.env
+cleanvoiceweb/
+clearvoice-runpod-repo/
+
+# Backup files
+*_backup_*
+backup_*
