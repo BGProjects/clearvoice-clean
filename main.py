@@ -52,14 +52,13 @@ def validate_run_json(special_folder_path: Path) -> bool:
                 print(f"❌ run.json eksik alan: {field}")
                 return False
         
-        # Ses dosyasının varlığını kontrol et - input_filename öncelikli
-        if 'input_filename' in run_data:
-            audio_file_path = special_folder_path / run_data['input_filename']
-            print(f"🔄 Using input_filename: {run_data['input_filename']}")
-        else:
-            # Backward compatibility
-            audio_file_path = special_folder_path / run_data['filename']
-            print(f"🔄 Using filename (legacy): {run_data['filename']}")
+        # Ses dosyasını sabit isimle ara: 4a7b3c9d.{ext}
+        original_filename = run_data['filename']  # "My Song.mp3"
+        file_ext = os.path.splitext(original_filename)[1]  # ".mp3"
+        input_filename = f"4a7b3c9d{file_ext}"  # "4a7b3c9d.mp3"
+        
+        audio_file_path = special_folder_path / input_filename
+        print(f"🔄 Looking for input file: {input_filename} (original: {original_filename})")
             
         if not audio_file_path.exists():
             print(f"❌ Ses dosyası bulunamadı: {audio_file_path}")

@@ -103,14 +103,14 @@ class SpecializedProcessor:
                     print(f"❌ run.json eksik alan: {field}")
                     return False
             
-            # Ses dosyası yolunu belirle - input_filename öncelikli
-            if 'input_filename' in self.run_data:
-                self.audio_file_path = self.special_dir / self.run_data['input_filename']
-                print(f"🔄 Using input_filename: {self.run_data['input_filename']}")
-            else:
-                # Backward compatibility
-                self.audio_file_path = self.special_dir / self.run_data['filename']
-                print(f"🔄 Using filename (legacy): {self.run_data['filename']}")
+            # Ses dosyası yolunu belirle - sabit isimle ara: 4a7b3c9d.{ext}
+            original_filename = self.run_data['filename']  # "My Song.mp3"
+            import os
+            file_ext = os.path.splitext(original_filename)[1]  # ".mp3"
+            input_filename = f"4a7b3c9d{file_ext}"  # "4a7b3c9d.mp3"
+            
+            self.audio_file_path = self.special_dir / input_filename
+            print(f"🔄 Looking for input file: {input_filename} (original: {original_filename})")
             
             if not self.audio_file_path.exists():
                 print(f"❌ Ses dosyası bulunamadı: {self.audio_file_path}")
